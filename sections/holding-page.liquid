@@ -1,0 +1,94 @@
+{%- liquid
+  assign brand = section.settings.brand | default: shop.name
+  assign form_id = 'HoldingSignup-' | append: section.id
+-%}
+<section class="hp" data-holding-page{% if request.design_mode %} data-still{% endif %}>
+  <canvas class="hp-field" aria-hidden="true"></canvas>
+
+  <div class="hp-stage">
+    {%- if section.settings.logo != blank -%}
+      {{ section.settings.logo | image_url: width: 920 | image_tag: class: 'hp-logo-img', alt: brand, loading: 'eager' }}
+    {%- else -%}
+      {%- render 'crop-circle-wordmark', label: brand -%}
+    {%- endif -%}
+  </div>
+
+  <div class="hp-body">
+    <h1>{{ section.settings.heading | escape }}</h1>
+
+    {%- form 'customer', id: form_id -%}
+      {%- if form.posted_successfully? -%}
+        <p class="hp-success" role="status">{{ section.settings.success | escape }}</p>
+      {%- else -%}
+        {%- if section.settings.text != blank -%}
+          <p class="hp-text">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+        <input type="hidden" name="contact[tags]" value="newsletter, holding-page">
+        <div class="hp-form">
+          <label class="visually-hidden" for="{{ form_id }}-email">{{ 'holding_page.email_label' | t }}</label>
+          <input class="hp-input" id="{{ form_id }}-email" type="email" name="contact[email]" value="{{ form.email }}"
+            autocomplete="email" autocapitalize="off" spellcheck="false" required
+            placeholder="{{ 'holding_page.email_placeholder' | t }}"
+            {%- if form.errors %} aria-invalid="true" aria-describedby="{{ form_id }}-error"{% endif -%}>
+          <button class="hp-btn" type="submit">{{ section.settings.button | escape }}</button>
+        </div>
+        {%- if form.errors -%}
+          <p class="hp-error" id="{{ form_id }}-error" role="alert">{{ 'holding_page.email_error' | t }}</p>
+        {%- endif -%}
+        {%- if section.settings.small_print != blank -%}
+          <p class="hp-small">{{ section.settings.small_print | escape }}</p>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+
+  <div class="hp-foot">
+    {%- if section.settings.instagram != blank -%}
+      <a class="hp-link" href="{{ section.settings.instagram }}" target="_blank" rel="noopener">Instagram</a>
+    {%- endif -%}
+    {%- if section.settings.tiktok != blank -%}
+      <a class="hp-link" href="{{ section.settings.tiktok }}" target="_blank" rel="noopener">TikTok</a>
+    {%- endif -%}
+    {%- if section.settings.email != blank -%}
+      <a class="hp-link" href="mailto:{{ section.settings.email | escape }}">{{ section.settings.email | escape }}</a>
+    {%- endif -%}
+    <button class="hp-link" type="button" data-open-login>{{ 'holding_page.team_login' | t }}</button>
+  </div>
+
+  {%- form 'storefront_password' -%}
+    <dialog class="hp-dialog" aria-labelledby="HoldingLoginTitle"{% if form.errors %} data-has-error{% endif %}>
+      <h2 id="HoldingLoginTitle">{{ 'holding_page.team_login' | t }}</h2>
+      <label for="HoldingPassword">{{ 'holding_page.password_label' | t }}</label>
+      <input class="hp-input" id="HoldingPassword" type="password" name="password" autocomplete="current-password" required
+        {%- if form.errors %} aria-invalid="true" aria-describedby="HoldingPasswordError"{% endif -%}>
+      {%- if form.errors -%}
+        <p class="hp-error" id="HoldingPasswordError" role="alert">{{ 'holding_page.password_error' | t }}</p>
+      {%- endif -%}
+      <div class="hp-dialog-actions">
+        <button class="hp-btn" type="submit">{{ 'holding_page.enter' | t }}</button>
+        <button class="hp-link" type="button" data-close-login>{{ 'holding_page.close' | t }}</button>
+      </div>
+    </dialog>
+  {%- endform -%}
+</section>
+
+{% schema %}
+{
+  "name": "Holding page",
+  "settings": [
+    { "type": "header", "content": "Branding" },
+    { "type": "text", "id": "brand", "label": "Brand name", "default": "Crop Circle" },
+    { "type": "image_picker", "id": "logo", "label": "Logo override", "info": "Leave empty to use the built-in vector logo." },
+    { "type": "header", "content": "Copy" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Coming soon" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Sign up and be first to know when we land." },
+    { "type": "text", "id": "button", "label": "Button", "default": "Notify me" },
+    { "type": "text", "id": "success", "label": "Message after sign-up", "default": "You're on the list. We'll email you when we land." },
+    { "type": "text", "id": "small_print", "label": "Small print", "default": "By signing up you agree to get marketing emails from Crop Circle. Unsubscribe any time." },
+    { "type": "header", "content": "Links" },
+    { "type": "url", "id": "instagram", "label": "Instagram link" },
+    { "type": "url", "id": "tiktok", "label": "TikTok link" },
+    { "type": "text", "id": "email", "label": "Contact email" }
+  ]
+}
+{% endschema %}

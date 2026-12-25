@@ -55,5 +55,17 @@
       "signup_form_success": "We will send you an email right before we open!",
       "password_link": "Enter using password"
     }
+  },
+  "holding_page": {
+    "meta_title": "Crop Circle | Coming soon",
+    "meta_description": "Crop Circle is coming soon. Sign up and be first to know when we land.",
+    "email_label": "Email address",
+    "email_placeholder": "Email address",
+    "email_error": "Please enter a valid email address.",
+    "team_login": "Team login",
+    "password_label": "Password",
+    "password_error": "That password is not right. Please try again.",
+    "enter": "Enter",
+    "close": "Close"
   }
 }
